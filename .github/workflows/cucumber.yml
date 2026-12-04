@@ -31,4 +31,16 @@ jobs:
         if: matrix.browser == 'firefox'
         uses: browser-actions/setup-firefox@v1
 
-      - run: bundle exec cucumber
+      - name: Run Cucumber and generate HTML report
+        run: |
+          mkdir -p reports
+          bundle exec cucumber --format progress --format html --out reports/cucumber.html
+
+      - name: Upload Cucumber report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cucumber-report-${{ matrix.browser }}
+          path: reports/cucumber.html
+          if-no-files-found: warn
+          retention-days: 14
