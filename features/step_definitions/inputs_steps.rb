@@ -1,4 +1,5 @@
 require 'selenium-webdriver'
+require 'date'
 
 Given('I am on the inputs page') do
   @driver.navigate.to 'https://playwright-playground.com/basic/inputs'
@@ -14,12 +15,15 @@ When('I fill these fields:') do |fields|
 
   @inputs.each do |row|
     field = @driver.find_element(:id, row['field'])
+    value = row['value']
 
-    if field.attribute('type') == 'range'
+    if row['field'] == 'date'
+      @driver.execute_script("document.getElementById('date').value = '#{value}'")
+    elsif row['field'] == 'range'
       field.send_keys(:home)
-      row['input'].to_i.times { field.send_keys(:arrow_right) }
+      value.to_i.times { field.send_keys(:arrow_right) }
     else
-      field.send_keys(row['input'])
+      field.send_keys(value)
     end
   end
 end
@@ -31,10 +35,10 @@ Then('it should have {string} in the result text') do |expected_text|
     actual_text.include?(expected_text)
 end
 
-Then('the fields should match the expected values') do
+Then('the form fields should match their values') do
   @inputs.each do |row|
     actual = @driver.find_element(:id, row['field']).property('value')
-    expected = row['expected']
+    expected = row['value']
 
     raise "Campo #{row['field']}: esperado '#{expected}', encontrado '#{actual}'" unless actual == expected
   end

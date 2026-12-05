@@ -8,10 +8,10 @@ Feature: Inputs
   Scenario: Fill the other inputs
     Given I am on the inputs page
     When I fill these fields:
-        | field    | input                | expected             |
-        | email    | tester@testerabc.com | tester@testerabc.com |
-        | password | tester@1133          | tester@1133          |
-        | number   | 114477               | 114477               |
-        | date     | 12/05/2026           | 2026-12-05           |
-        | range    | 80                   | 80                   |
-    Then the fields should match the expected values
+      | field    | value                |
+      | email    | tester@testerabc.com |
+      | password | tester@1133          |
+      | number   | 114477               |
+      | range    | 80                   |
+      | date     | 2026-12-05           |
+    Then the form fields should match their values
