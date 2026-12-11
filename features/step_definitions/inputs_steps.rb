@@ -1,4 +1,3 @@
-require 'selenium-webdriver'
 require 'date'
 
 Given('I am on the inputs page') do

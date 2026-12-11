@@ -1,6 +1,3 @@
-require 'selenium-webdriver'
-
-
 Given('I am on the Buttons page') do
   @driver.navigate.to "https://playwright-playground.com/basic/buttons"
   @driver.manage.window.maximize

@@ -44,3 +44,19 @@ jobs:
           path: reports/cucumber.html
           if-no-files-found: warn
           retention-days: 14
+
+  collect-reports:
+    if: always()
+    needs: cucumber
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cucumber-report-*
+          path: combined-reports
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cucumber-reports
+          path: combined-reports/
+          retention-days: 7
